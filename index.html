@@ -126,6 +126,7 @@
   @media(max-width:640px){section{padding:70px 0;}}
   .section-tag{font-size:12px; letter-spacing:0.2em; text-transform:uppercase; color:var(--rose-deep); display:flex; align-items:center; gap:10px; margin-bottom:18px; font-weight:600;}
   .section-tag::before{content:""; width:26px; height:1px; background:var(--rose);}
+  #build .section-tag::before{display:none;}
   h2.section-title{font-family:var(--serif); font-weight:400; font-size:clamp(28px,3.4vw,42px); letter-spacing:-0.01em; max-width:680px; line-height:1.15; color:var(--charcoal);}
   h2.section-title em{font-style:italic; color:var(--rose-deep);}
   .section-sub{margin-top:16px; color:var(--charcoal-dim); font-size:15.5px; line-height:1.7; max-width:600px;}
@@ -620,6 +621,37 @@
   .pj-skel b:nth-child(2){width:14%;} .pj-skel b:nth-child(3){width:18%;}
     .pj-chip{margin-left:auto;flex-shrink:0;white-space:nowrap;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.82);color:var(--mint);border:1px solid rgba(79,135,103,.3);backdrop-filter:blur(6px);}
   .pj-shot{position:absolute;left:0;right:0;top:38px;bottom:0;width:100%;height:calc(100% - 38px);object-fit:cover;object-position:top;}
+  /* Real live homepage previews inside project cards. The iframe is visual-only;
+     the whole card remains a single, accessible link to the actual project. */
+  .pj-preview{isolation:isolate;background:#f7eee9;}
+  .pj-preview .pj-stage{position:relative;z-index:0;transition:opacity .35s ease;}
+  .pj-live-frame{position:absolute;z-index:1;left:0;top:38px;width:250%;height:250%;border:0;transform:scale(.4);transform-origin:top left;pointer-events:none;background:#fff;opacity:0;animation:pjFrameReveal .7s .2s ease forwards;}
+  .pj-preview:has(.pj-live-frame) .pj-stage{opacity:.08;}
+  .pj-preview .pj-chrome{position:relative;z-index:2;}
+  .pj-shot{z-index:1;}
+  @keyframes pjFrameReveal{to{opacity:1;}}
+  .pj-tile-media .pj-preview{aspect-ratio:4/3;}
+  .pj-tile-media .pj-live-frame{width:250%;height:250%;transform:scale(.4);}
+  .pj-tile-body{padding-top:14px;}
+  .pj-tile-desc{display:none;}
+  .pj-tile-title{margin-bottom:8px;}
+  .pj-tags{gap:6px;margin-top:4px;}
+  .pj-tags li{font-size:9.5px;padding:5px 8px;}
+  .pj-tile-body .pj-btn{margin-top:12px;}
+  @media(max-width:760px){
+    .pj-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 18px;}
+    .pj-live-frame{width:333.333%;height:333.333%;transform:scale(.3);}
+    .pj-tile-media .pj-live-frame{width:333.333%;height:333.333%;transform:scale(.3);}
+    .pj-open-overlay{opacity:1;transform:none;font-size:9px;padding:8px 10px;}
+  }
+  @media(max-width:480px){
+    .pj-grid{grid-template-columns:1fr;gap:30px;}
+    .pj-live-frame,.pj-tile-media .pj-live-frame{width:250%;height:250%;transform:scale(.4);}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .pj-live-frame{animation:none;opacity:1;}
+    .pj-tile{animation:none;}
+  }
 
   /* Detail view */
   .pj-back{display:inline-flex;gap:10px;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--charcoal-dim);margin-bottom:34px;transition:color .25s,gap .25s;}
@@ -673,7 +705,7 @@
 
 <nav class="nav">
   <div class="nav-inner">
-    <a href="#top" class="nav-mark">Michelle Dulay <span>· Web / AI / Systems</span></a>
+    <a href="#top" class="nav-mark">Michelle Dulay <span>· Web / AI / E-Commerce / Systems</span></a>
     <ul class="nav-links">
       <li><a href="#about">About</a></li>
       <li><a href="#build">Services</a></li>
@@ -717,7 +749,6 @@
   <div class="hero-particle" style="width:3px; height:3px; bottom:6%; left:90%; animation-delay:0.8s;"></div>
   <div class="container hero-grid">
     <div>
-      <div class="eyebrow">Michelle Dulay · Dubai, UAE</div>
       <div class="role-stack">
         <span>WEB DEVELOPER</span>
         <span>AI SYSTEM BUILDER</span>
@@ -793,8 +824,6 @@
 <section class="about" id="about">
   <div class="container">
     <div class="fade-up">
-      <span class="section-marker"><span>01</span> / ABOUT</span>
-      <div class="section-tag">About Me</div>
       <h2 class="section-title">From business problems to <em>digital solutions</em>.</h2>
     </div>
     <div class="about-grid">
@@ -853,8 +882,6 @@
 <section class="systems" id="systems">
   <div class="container">
     <div class="fade-up systems-intro">
-      <span class="section-marker"><span>02</span> / SYSTEMS</span>
-      <div class="section-tag">Systems I Can Build</div>
       <h2 class="section-title">Different businesses, different <em>systems</em>.</h2>
       <p class="section-sub">The types of digital systems I'm equipped to design and build for different kinds of businesses — capabilities, not a client list.</p>
     </div>
@@ -892,9 +919,7 @@
   <div class="container">
     <div class="intel-intro fade-up">
       <div>
-        <div class="intel-kicker">Interactive Product · V1</div>
-        <span class="section-marker"><span>03</span> / INTELLIGENCE</span>
-        <div class="section-tag">Website Intelligence</div>
+      <div class="section-tag">Website Intelligence</div>
         <h2 class="section-title">What could your website be doing <em>better?</em></h2>
         <p class="section-sub">Enter a website URL and get a practical first-pass health analysis. I built this as a working demonstration of how I turn technical signals into business-focused recommendations.</p>
       </div>
@@ -905,7 +930,7 @@
       </div>
     </div>
     <div class="scanner fade-up">
-      <div class="scanner-top"><span><span class="scanner-dot"></span>ANALYSIS ENGINE</span><span>WEBSITE HEALTH / V1</span></div>
+      <div class="scanner-top"><span><span class="scanner-dot"></span>ANALYSIS ENGINE</span></div>
       <form class="scanner-form" id="websiteScannerForm">
         <input id="websiteUrl" class="scanner-input" type="text" inputmode="url" placeholder="https://example.com" autocomplete="url" required aria-label="Website URL">
         <button class="scanner-btn" type="submit">ANALYZE WEBSITE →</button>
@@ -928,66 +953,11 @@
   </div>
 </section>
 
-<section class="projects" id="projects">
-  <div class="container">
-    <div class="fade-up">
-      <span class="section-marker"><span>04</span> / PROJECTS</span>
-      <div class="section-tag">Selected Work</div>
-      <h2 class="section-title">Digital products, systems &amp; experiences.</h2>
-      <p class="section-sub">A visual selection of shipped work, active builds and product concepts. Each project solves a different business problem.</p>
-      <p class="pj-teaser"><a class="pj-btn" href="#/projects">Browse all live projects <span aria-hidden="true">→</span></a></p>
-      <div class="filter-row">
-        <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
-        <button class="filter-btn" data-filter="ai-saas" aria-pressed="false">AI &amp; SaaS</button>
-        <button class="filter-btn" data-filter="web" aria-pressed="false">Web</button>
-        <button class="filter-btn" data-filter="ecommerce" aria-pressed="false">E-Commerce</button>
-        <button class="filter-btn" data-filter="proptech" aria-pressed="false">PropTech</button>
-      </div>
-    </div>
 
-    <div class="project-grid fade-up" id="projectGrid">
-      <article class="project-card" data-cat="ai-saas">
-        <div class="project-visual"><div class="pv-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="pv-url">michelle-os · private</span></div><div class="pv-body"><span class="glyph">Michelle OS</span></div><span class="project-status" style="background:rgba(139,184,148,.18);color:#2f6b52;border-color:rgba(139,184,148,.35);">Live / Private</span></div>
-        <div class="project-body"><div class="project-cat">01 · AI · SaaS · BUSINESS SYSTEMS</div><h3>Michelle OS</h3><p class="desc">An AI-powered business operating system designed to centralize projects, websites, tools, tasks, business information, reminders, AI assistance and business workflows in one workspace.</p><div class="project-tech"><span>Next.js</span><span>React</span><span>TypeScript</span><span>Tailwind CSS</span><span>Supabase / PostgreSQL</span></div><ul class="project-features"><li>Business dashboard &amp; AI assistant</li><li>Project &amp; business management</li><li>Reminders, digital identity &amp; secure vault</li><li>Modular architecture &amp; global search</li></ul><p style="font-size:11.5px;color:var(--charcoal-dim);margin-top:18px;">Live and in personal use — private system, not open for public login.</p><div class="project-actions"><a href="https://github.com/michelle9735r/michelle-os" target="_blank" rel="noopener noreferrer" class="proj-btn primary">GitHub</a></div></div>
-      </article>
-
-      <article class="project-card" data-cat="ai-saas proptech">
-        <div class="project-visual"><div class="pv-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="pv-url">realtyos · private build</span></div><div class="pv-body"><span class="glyph">RealtyOS</span></div><span class="project-status">In Development</span></div>
-        <div class="project-body"><div class="project-cat">02 · REAL ESTATE · SAAS · PROPTECH</div><h3>RealtyOS</h3><p class="desc">A real estate SaaS platform concept for agents to organize properties, leads, clients, shared project links and sales workflows in one connected workspace.</p><div class="project-tech"><span>Next.js</span><span>React</span><span>TypeScript</span><span>AI</span><span>SaaS</span></div><ul class="project-features"><li>Property &amp; project organization</li><li>Lead and client workflow concepts</li><li>Shared links with engagement tracking concepts</li><li>AI-assisted property information workflows</li></ul><div class="project-actions"><span class="proj-btn disabled">Private / In Development</span></div></div>
-      </article>
-
-      <article class="project-card" data-cat="ai-saas proptech">
-        <div class="project-visual"><div class="pv-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="pv-url">dubai · in development</span></div><div class="pv-body"><span class="glyph">DubAI</span></div><span class="project-status">In Development</span></div>
-        <div class="project-body"><div class="project-cat">03 · AI · REAL ESTATE · CONTENT</div><h3>DubAI</h3><p class="desc">An AI-powered Dubai real estate platform concept focused on turning property information and visual assets into structured marketing, content and lead-generation workflows.</p><div class="project-tech"><span>Next.js</span><span>React</span><span>TypeScript</span><span>AI</span><span>Automation</span></div><ul class="project-features"><li>Property project workflows</li><li>Multi-photo and room organization concepts</li><li>AI content and multi-scene video workflows</li><li>Real estate marketing system concepts</li></ul><div class="project-actions"><span class="proj-btn disabled">In Development</span></div></div>
-      </article>
-
-      <article class="project-card" data-cat="ai-saas ecommerce">
-        <div class="project-visual"><div class="pv-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="pv-url">merchant-forge · concept</span></div><div class="pv-body"><span class="glyph">Merchant Forge</span></div><span class="project-status">Concept</span></div>
-        <div class="project-body"><div class="project-cat">04 · E-COMMERCE · INTELLIGENCE · SAAS</div><h3>Merchant Forge</h3><p class="desc">An e-commerce intelligence platform concept designed for Shopify businesses to identify opportunities, analyze storefront health and streamline outreach and business workflows.</p><div class="project-tech"><span>Shopify</span><span>SaaS</span><span>E-Commerce</span><span>AI</span><span>Web App</span></div><ul class="project-features"><li>Opportunity scoring engine concept</li><li>PageSpeed Insights integration</li><li>Shopify OAuth foundation</li><li>Outreach &amp; CRM hub concept</li></ul><div class="project-actions"><span class="proj-btn disabled">Concept</span></div></div>
-      </article>
-
-      <article class="project-card" data-cat="web proptech">
-        <div class="project-visual"><div class="pv-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="pv-url">ibrahimali.site</span></div><div class="pv-body"><span class="glyph">Ibrahim Ali</span></div><span class="project-status" style="background:rgba(139,184,148,.18);color:#2f6b52;border-color:rgba(139,184,148,.35);">Live</span></div>
-        <div class="project-body"><div class="project-cat">05 · WEB DEVELOPMENT · REAL ESTATE</div><h3>Ibrahim Ali</h3><p class="desc">A professional responsive real estate website built with Next.js, React, TypeScript and Tailwind CSS for personal branding, property presentation and lead generation.</p><div class="project-tech"><span>Next.js</span><span>React</span><span>TypeScript</span><span>Tailwind CSS</span><span>Vercel</span><span>Formspree</span></div><ul class="project-features"><li>Responsive design &amp; multilingual content</li><li>Property presentation &amp; lead/contact functionality</li><li>SEO fundamentals and Vercel deployment</li></ul><div class="project-actions"><a href="https://www.ibrahimali.site/" target="_blank" rel="noopener noreferrer" class="proj-btn primary">Live Website</a></div></div>
-      </article>
-
-      <article class="project-card" data-cat="web ecommerce">
-        <div class="project-visual"><div class="pv-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="pv-url">linenandfold.netlify.app</span></div><div class="pv-body"><span class="glyph">Linen &amp; Fold</span></div><span class="project-status" style="background:rgba(139,184,148,.18);color:#2f6b52;border-color:rgba(139,184,148,.35);">Live</span></div>
-        <div class="project-body"><div class="project-cat">06 · WEB DEVELOPMENT · E-COMMERCE</div><h3>Linen &amp; Fold</h3><p class="desc">A modern e-commerce website designed and developed for Linen &amp; Fold, focused on product presentation, responsive layouts, online merchandising and a streamlined customer experience.</p><div class="project-tech"><span>Web Development</span><span>E-Commerce</span><span>JavaScript</span><span>Responsive Design</span><span>Netlify</span></div><ul class="project-features"><li>Not built on Shopify — deployed via Netlify</li><li>Product presentation &amp; collection organization</li><li>Responsive layout across devices</li></ul><div class="project-actions"><a href="https://linenandfold.netlify.app" target="_blank" rel="noopener noreferrer" class="proj-btn primary">Live Website</a></div></div>
-      </article>
-
-      <article class="project-card secondary" data-cat="ecommerce">
-        <div class="project-visual"><div class="pv-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="pv-url">hama · e-commerce</span></div><div class="pv-body"><span class="glyph">HAMA</span></div><span class="project-status">Concept</span></div>
-        <div class="project-body"><div class="project-cat">07 · E-COMMERCE · SHOPIFY · OPERATIONS</div><h3>HAMA</h3><p class="desc">A Shopify e-commerce business project covering brand development, store structure, product operations and digital commerce workflows. Included as evidence of hands-on e-commerce experience rather than as a core software product.</p><div class="project-tech"><span>Shopify</span><span>E-Commerce</span><span>Store Operations</span></div><div class="project-actions"><span class="proj-btn disabled">Concept / Private</span></div></div>
-      </article>
-    </div>
-  </div>
-</section>
 
 <section class="ailab" id="ailab">
   <div class="container">
     <div class="fade-up">
-      <span class="section-marker"><span>05</span> / AI LAB</span>
       <div class="section-tag">AI Lab</div>
       <h2 class="section-title">Exploring what technology can <em>become</em>.</h2>
       <p class="section-sub">Concept work exploring where AI-powered business tooling is headed — not shipped products, but the direction I build toward.</p>
@@ -1094,7 +1064,6 @@
 <section class="experience" id="experience">
   <div class="container">
     <div class="fade-up">
-      <span class="section-marker"><span>06</span> / EXPERIENCE</span>
       <div class="section-tag">Business Experience Meets Technology</div>
       <h2 class="section-title">A broad business background behind the technology.</h2>
       <p class="section-sub">My technology work is strengthened by years in e-commerce, sales, real estate, customer experience, digital marketing, and business operations — an understanding of how businesses actually run, which shows up most in my recent work and projects.</p>
@@ -1135,7 +1104,6 @@
     </div>
   </div>
 </section>
-
 <section class="contact" id="contact">
   <div class="container">
     <div class="section-tag">Contact</div>
@@ -1612,14 +1580,15 @@
 
   function previewHTML(p) {
     const shot = p.image ? `<img class="pj-shot" src="${esc(p.image)}" alt="Screenshot of the ${esc(p.name)} website" loading="lazy" onerror="this.remove()">` : '';
-    return `<div class="pj-preview tone-${esc(p.tone)}" aria-hidden="${p.image ? 'false' : 'true'}">
+    const livePreview = p.url ? `<iframe class="pj-live-frame" src="${esc(p.url)}" title="Live homepage preview of ${esc(p.name)}" loading="lazy" tabindex="-1" aria-hidden="true" sandbox="allow-scripts allow-forms allow-same-origin"></iframe>` : '';
+    return `<div class="pj-preview tone-${esc(p.tone)}" aria-label="${esc(p.name)} website preview">
       <div class="pj-chrome"><i></i><i></i><i></i><span>${esc(p.host)}</span></div>
       <div class="pj-stage">
         <span class="pj-kicker">${esc(catLabel(p.category))}</span>
         <strong class="pj-word">${esc(p.siteName)}</strong>
         <em class="pj-line">${esc(p.siteLine)}</em>
         <div class="pj-skel"><b></b><b></b><b></b><span class="pj-chip">${esc(p.statusShort)}</span></div>
-      </div>${shot}
+      </div>${shot}${livePreview}
     </div>`;
   }
 
@@ -1645,7 +1614,7 @@
           <p class="pj-tile-meta"><span class="pj-num" aria-hidden="true"></span><span>${esc(catLabel(p.category))}</span></p>
           <h3 class="pj-tile-title"><a class="pj-tile-link" href="#/projects/${esc(p.slug)}">${esc(p.name)}</a></h3>
           <p class="pj-tile-desc">${esc(p.summary)}</p>
-          <ul class="pj-tags">${p.tags.slice(0, 4).map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+          <ul class="pj-tags">${p.features.slice(0, 3).map(t => `<li>${esc(t)}</li>`).join('')}</ul>
           ${externalLink(p, 'View Live Project')}
         </div>
       </article>`).join('');
