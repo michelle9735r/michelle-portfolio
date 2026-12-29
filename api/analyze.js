@@ -72,14 +72,14 @@ async function runBasicFallback(target) {
     throw new Error("The address did not return a readable HTML page.");
   }
   const html = (await page.text()).slice(0, 1500000);
-  const title = /<title[^>]*>([\\s\\S]*?)<\\/title>/i.test(html);
+  const title = /<title[^>]*>([\s\S]*?)<\/title>/i.test(html);
   const description = /<meta[^>]+name=["']description["'][^>]+content=["'][^"']{20,}["']/i.test(html) ||
     /<meta[^>]+content=["'][^"']{20,}["'][^>]+name=["']description["']/i.test(html);
   const viewport = /<meta[^>]+name=["']viewport["']/i.test(html);
-  const heading = /<h1(?:\\s|>)/i.test(html);
+  const heading = /<h1(?:\s|>)/i.test(html);
   const language = /<html[^>]+lang=["'][^"']+["']/i.test(html);
-  const images = [...html.matchAll(/<img\\b[^>]*>/gi)].map(match => match[0]);
-  const imagesWithAlt = images.filter(tag => /\\balt=["'][^"']*["']/i.test(tag)).length;
+  const images = [...html.matchAll(/<img\b[^>]*>/gi)].map(match => match[0]);
+  const imagesWithAlt = images.filter(tag => /\balt=["'][^"']*["']/i.test(tag)).length;
   const altScore = images.length ? Math.round(imagesWithAlt / images.length * 100) : 100;
   const seoChecks = [title, description, heading, language];
   const seo = Math.round(seoChecks.filter(Boolean).length / seoChecks.length * 100);
