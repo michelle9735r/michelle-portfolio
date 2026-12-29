@@ -1296,7 +1296,7 @@
     }catch(error){
       document.getElementById('scorePerformance').textContent='—'; document.getElementById('scoreSeo').textContent='—'; document.getElementById('scoreAccessibility').textContent='—'; document.getElementById('scoreBest').textContent='—'; document.getElementById('scoreOverall').textContent='—';
       document.getElementById('prioritySignal').textContent='Manual review';
-      document.getElementById('intelMessage').textContent='The analysis request was unavailable right now. The scanner uses real PageSpeed data, and nothing is estimated or faked when a request fails — please try again in a moment.';
+      document.getElementById('intelMessage').textContent=error?.message || 'The analysis service is temporarily unavailable. Please try again shortly.';
       status.textContent='ANALYSIS UNAVAILABLE';
     }finally{
       button.disabled=false; button.textContent='ANALYZE WEBSITE →';
