@@ -840,6 +840,27 @@ footer{background:#f5efec;}
  .pj-grid{gap:42px;}
 }
 
+
+/* READABILITY CORRECTION: keep every text layer crisp and high contrast */
+body::before{display:none!important;content:none!important;}
+#ambientGlow{z-index:0!important;opacity:.18!important;}
+.hero h1,.hero h1 em{ text-shadow:none!important;filter:none!important; }
+.hero h1 em{
+  background:none!important;-webkit-text-fill-color:var(--rose-deep)!important;
+  color:var(--rose-deep)!important;font-style:italic;
+}
+.hero p.lead,.hero .lead{color:#443b40!important;opacity:1!important;}
+.role-stack span,.tech-line,.section-tag{color:#76515f!important;opacity:1!important;}
+h2.section-title,.section-sub,.pj-tile-title,.pj-tile-desc,.build-card,
+.stack-group,.tech-cat-card,.about-grid,.nav-mark,.nav-links a{
+  opacity:1!important;filter:none!important;-webkit-font-smoothing:antialiased;
+}
+.section-sub,.pj-tile-desc{color:#51464c!important;}
+.pj-tile-title,h2.section-title{color:#30272d!important;}
+.nav{backdrop-filter:none!important;background:#fbf7f2!important;}
+.status-badge,.float-chip{backdrop-filter:none!important;background:#fff!important;color:#44353d!important;}
+.sys-card{backdrop-filter:none!important;background:#fff!important;}
+
 </style>
 </head>
 <body>
