@@ -52,6 +52,61 @@ function buildSummary(scores, audits) {
   return { priority, lead };
 }
 
+
+async function runBasicFallback(target) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 12000);
+  let page;
+  try {
+    page = await fetch(target.href, {
+      redirect: "follow",
+      headers: { "User-Agent": "MichellePortfolioWebsiteChecker/1.0", Accept: "text/html,application/xhtml+xml" },
+      signal: controller.signal
+    });
+  } finally {
+    clearTimeout(timeout);
+  }
+  if (!page.ok) throw new Error("The website returned HTTP " + page.status + ".");
+  const type = page.headers.get("content-type") || "";
+  if (!type.includes("text/html") && !type.includes("application/xhtml+xml")) {
+    throw new Error("The address did not return a readable HTML page.");
+  }
+  const html = (await page.text()).slice(0, 1500000);
+  const title = /<title[^>]*>([\\s\\S]*?)<\\/title>/i.test(html);
+  const description = /<meta[^>]+name=["']description["'][^>]+content=["'][^"']{20,}["']/i.test(html) ||
+    /<meta[^>]+content=["'][^"']{20,}["'][^>]+name=["']description["']/i.test(html);
+  const viewport = /<meta[^>]+name=["']viewport["']/i.test(html);
+  const heading = /<h1(?:\\s|>)/i.test(html);
+  const language = /<html[^>]+lang=["'][^"']+["']/i.test(html);
+  const images = [...html.matchAll(/<img\\b[^>]*>/gi)].map(match => match[0]);
+  const imagesWithAlt = images.filter(tag => /\\balt=["'][^"']*["']/i.test(tag)).length;
+  const altScore = images.length ? Math.round(imagesWithAlt / images.length * 100) : 100;
+  const seoChecks = [title, description, heading, language];
+  const seo = Math.round(seoChecks.filter(Boolean).length / seoChecks.length * 100);
+  const accessibility = Math.round(([heading, language, altScore >= 90].filter(Boolean).length / 3) * 100);
+  const bestPractices = Math.round(([target.protocol === "https:", viewport, page.status < 400].filter(Boolean).length / 3) * 100);
+  const available = [seo, accessibility, bestPractices];
+  const overall = Math.round(available.reduce((sum, value) => sum + value, 0) / available.length);
+  let priority = "Review opportunities";
+  if (seo < 75) priority = "SEO fundamentals";
+  else if (accessibility < 75) priority = "Accessibility";
+  else if (bestPractices < 75) priority = "Best Practices";
+  const missing = [];
+  if (!title) missing.push("a page title");
+  if (!description) missing.push("a meta description");
+  if (!heading) missing.push("a primary H1 heading");
+  if (!viewport) missing.push("a mobile viewport declaration");
+  if (images.length && altScore < 90) missing.push("alt text on some images");
+  const lead = missing.length
+    ? "Fallback HTML check (not a Lighthouse speed test): review " + missing.join(", ") + ". Performance could not be measured while Google PageSpeed was unavailable."
+    : "Fallback HTML check (not a Lighthouse speed test): the basic title, description, heading, language, mobile viewport and image-alt checks look present. Performance could not be measured while Google PageSpeed was unavailable.";
+  return {
+    success: true, mode: "basic", url: target.href,
+    scores: { performance: null, seo, accessibility, bestPractices, overall },
+    priority, lead
+  };
+}
+
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
@@ -102,7 +157,16 @@ module.exports = async function handler(req, res) {
           ? "Google PageSpeed could not analyze that page. Check the URL and try a public page."
           : "Google PageSpeed could not complete the analysis right now.";
       console.error("PageSpeed API error", response.status, apiMessage || "");
-      return json(res, response.status === 429 ? 429 : 502, { success: false, error: message });
+      if (response.status === 429) {
+        try {
+          const fallback = await runBasicFallback(target);
+          return json(res, 200, fallback);
+        } catch (fallbackError) {
+          console.error("Basic HTML fallback failed:", fallbackError?.message || fallbackError);
+          return json(res, 502, { success: false, error: "Google PageSpeed is rate-limiting requests, and the basic HTML check could not read this page. Please try again later or use another public URL." });
+        }
+      }
+      return json(res, 502, { success: false, error: message });
     }
 
     const lighthouse = payload?.lighthouseResult;
