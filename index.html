@@ -861,6 +861,117 @@ h2.section-title,.section-sub,.pj-tile-title,.pj-tile-desc,.build-card,
 .status-badge,.float-chip{backdrop-filter:none!important;background:#fff!important;color:#44353d!important;}
 .sys-card{backdrop-filter:none!important;background:#fff!important;}
 
+
+/* =========================================================
+   HUMAN EDITORIAL REDESIGN — less template, more portfolio
+   ========================================================= */
+:root{
+  --paper:#f7f5f0; --ink:#20211f; --muted:#696a65; --rule:#d8d6cf;
+  --accent:#a34f3d; --rose:#a34f3d; --rose-deep:#873d30;
+  --cream:#f7f5f0; --white:#fffefa; --line:#d8d6cf; --line-soft:#d8d6cf;
+  --lavender-pale:#f0eee8; --rose-pale:#eee5df; --charcoal:#20211f; --charcoal-dim:#696a65;
+  --serif:Georgia,'Times New Roman',serif; --sans:Arial,Helvetica,sans-serif; --mono:'Courier New',monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--paper)!important;color:var(--ink)!important;font-family:Arial,Helvetica,sans-serif!important}
+.container{max-width:1160px}
+.nav{background:var(--paper)!important;backdrop-filter:none!important;border-bottom:1px solid var(--rule)!important}
+.nav-inner{padding-top:20px;padding-bottom:20px}
+.nav-mark{font-family:Georgia,serif!important;font-size:21px!important;letter-spacing:-.04em}
+.nav-mark span{font-family:Arial,sans-serif!important;font-style:normal!important;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)!important}
+.nav-links{gap:30px!important}
+.nav-links a{font-family:Arial,sans-serif;font-size:11px!important;letter-spacing:.08em!important}
+.nav-cta{border-radius:0!important;border-color:var(--ink)!important;color:var(--ink)!important}
+.nav-cta:hover{background:var(--ink)!important;color:white!important}
+.nav-toggle{border-radius:0!important;background:transparent!important}
+.hero{min-height:0!important;display:block!important;padding:190px 0 130px!important;background:var(--paper)!important}
+.hero::before,.hero::after,.hero-monogram,.hero-particle,.float-chip,.sys-card{display:none!important}
+.hero-grid{display:block!important;max-width:1160px}
+.hero-grid>div:first-child{max-width:900px}
+.role-stack{display:flex!important;flex-direction:row!important;gap:10px!important;margin:0 0 34px!important}
+.role-stack span{border:0!important;border-radius:0!important;background:none!important;padding:0!important;color:var(--muted)!important;font:11px Arial,sans-serif!important;letter-spacing:.1em!important}
+.role-stack span+span::before{content:"/";display:inline!important;color:var(--rule);margin-right:10px}
+.hero h1{font:normal clamp(48px,7.8vw,100px)/.98 Georgia,'Times New Roman',serif!important;letter-spacing:-.055em!important;max-width:850px;margin:0!important;color:var(--ink)!important}
+.hero h1 em{color:var(--accent)!important;font-style:italic;transform:none!important}
+.hero .sub-head{font:12px Arial,sans-serif!important;letter-spacing:.1em!important;text-transform:uppercase;color:var(--muted)!important}
+.hero p.lead{max-width:620px!important;font:17px/1.8 Arial,sans-serif!important;color:#555650!important;margin-top:30px!important}
+.tech-line{font:11px 'Courier New',monospace!important;color:var(--muted)!important;letter-spacing:.03em!important}
+.status-badge{background:none!important;border:0!important;padding:0!important;margin-top:24px!important;border-radius:0!important;color:var(--muted)!important}
+.status-badge .live-dot{display:none!important}
+.hero-actions{margin-top:36px!important}
+.btn-primary,.btn-ghost,.proj-btn{border-radius:0!important;letter-spacing:.04em!important}
+.btn-primary{background:var(--ink)!important;border-color:var(--ink)!important}
+.btn-primary:hover{background:transparent!important;color:var(--ink)!important}
+.btn-ghost{border-color:var(--rule)!important}
+section{padding:105px 0!important}
+.pillars,.idea,.ailab,.why{display:none!important}
+.build,.projects,.stack,.experience,.how-build,.systems,.contact{background:var(--paper)!important}
+.section-tag{font:10px Arial,sans-serif!important;letter-spacing:.16em!important;color:var(--accent)!important}
+h2.section-title,.section-title{font:normal clamp(36px,5vw,64px)/1.04 Georgia,'Times New Roman',serif!important;letter-spacing:-.045em!important;color:var(--ink)!important;max-width:780px!important}
+h2.section-title em,.section-title em{color:var(--accent)!important}
+.section-sub{font:15px/1.8 Arial,sans-serif!important;color:var(--muted)!important}
+.about-grid{gap:80px!important}
+.about-portrait{border-radius:0!important;border:0!important;background:#e9e4dc!important;min-height:420px}
+.about-copy p,.about-copy p:first-child{font:15px/1.9 Arial,sans-serif!important;color:#555650!important}
+.about-copy p:first-child{font-size:19px!important;color:var(--ink)!important}
+.about-signoff{border-color:var(--rule)!important}
+.build-grid{background:transparent!important;border:0!important;border-top:1px solid var(--rule)!important;border-radius:0!important;grid-template-columns:repeat(2,1fr)!important}
+.build-card{background:transparent!important;padding:28px 30px 28px 0!important;border-bottom:1px solid var(--rule)!important}
+.build-card:hover{background:transparent!important}
+.build-num,.project-cat{color:var(--accent)!important}
+.build-card h3,.project-body h3{font-family:Georgia,'Times New Roman',serif!important;font-weight:400!important}
+.stack-grid{grid-template-columns:repeat(3,1fr)!important;gap:0!important;border-top:1px solid var(--rule)!important}
+.stack-group{background:transparent!important;border:0!important;border-bottom:1px solid var(--rule)!important;border-radius:0!important;box-shadow:none!important;padding:25px 28px 25px 0!important}
+.stack-group h4{font-family:Arial,sans-serif!important;color:var(--accent)!important}
+.core-badge,.tech-cat-card,.hb-chip{border-radius:0!important;box-shadow:none!important;background:transparent!important}
+.core-badge{border:1px solid var(--rule)!important}
+.tech-cat-card{border:1px solid var(--rule)!important}
+.project-grid{display:block!important}
+.project-card,.project-card:nth-child(even){display:grid!important;grid-template-columns:1fr 1fr!important;min-height:390px!important;margin:0 0 24px!important;border:1px solid var(--rule)!important;border-radius:0!important;background:var(--white)!important;box-shadow:none!important}
+.project-card:nth-child(even) .project-visual{order:2}
+.project-card:hover{transform:none!important;box-shadow:none!important}
+.project-visual{min-height:390px!important;height:auto!important;border-radius:0!important;padding:18px!important}
+.project-card:nth-child(n) .project-visual{background:#e9e6df!important}
+.pv-chrome{background:rgba(255,254,250,.8)!important;border-radius:0!important}
+.project-status{border-radius:0!important;backdrop-filter:none!important}
+.project-body{padding:42px!important}
+.project-body h3{font-size:clamp(28px,3.4vw,44px)!important;line-height:1.04!important;letter-spacing:-.04em!important}
+.project-body p.desc{font:14px/1.75 Arial,sans-serif!important;color:#555650!important}
+.project-tech span{border-radius:0!important;background:transparent!important;color:var(--muted)!important}
+.project-features li::before{color:var(--accent)!important}
+.project-actions{border-color:var(--rule)!important}
+.exp-row{border-color:var(--rule)!important}
+.exp-role h4{font-family:Georgia,serif!important;font-weight:400!important;font-size:20px!important}
+.hb-note{border-radius:0!important;background:transparent!important;border:1px solid var(--rule)!important}
+.contact{background:#e9e5dc!important;text-align:left!important}
+.contact .section-tag{justify-content:flex-start!important}
+.contact h2{margin:0!important;text-align:left!important;font:normal clamp(44px,6vw,76px)/1.02 Georgia,serif!important;letter-spacing:-.05em!important}
+.contact p.sub{margin:20px 0 0!important;text-align:left!important}
+.contact-actions{justify-content:flex-start!important}
+.idea,.pillar-card,.ailab-card,.flow-step{backdrop-filter:none!important}
+.pj-tile,.pj-preview,.pj-d-preview{border-radius:0!important}
+.pj-tile{box-shadow:none!important}
+.menu-panel{background:var(--paper)!important}
+#readingProgress,#ambientGlow{display:none!important}
+.reveal-premium,.fade-up{opacity:1!important;transform:none!important;filter:none!important}
+@media(max-width:860px){
+ .hero{padding:150px 0 90px!important}
+ .about-grid{gap:35px!important}
+ .project-card,.project-card:nth-child(even){display:flex!important}
+ .project-card:nth-child(even) .project-visual{order:0}
+ .project-visual{min-height:280px!important}
+ .project-body{padding:30px 24px!important}
+ .stack-grid{grid-template-columns:repeat(2,1fr)!important}
+}
+@media(max-width:560px){
+ section{padding:72px 0!important}
+ .hero h1{font-size:clamp(46px,13vw,68px)!important}
+ .role-stack{flex-wrap:wrap!important}
+ .stack-grid{grid-template-columns:1fr!important}
+ .project-visual{min-height:230px!important}
+ .project-body{padding:25px 20px!important}
+}
+
 </style>
 </head>
 <body>
@@ -916,8 +1027,8 @@ h2.section-title,.section-sub,.pj-tile-title,.pj-tile-desc,.build-card,
         <span>SAAS & BUSINESS SYSTEMS</span>
         <span>E-COMMERCE & AUTOMATION</span>
       </div>
-      <h1 style="margin-top:18px;">I build digital systems for <em>real businesses</em>.</h1>
-      <p class="lead">I combine hands-on web development with real business and sales experience to build practical digital solutions — from business websites and e-commerce experiences to SaaS platforms, customer workflows and AI-assisted automation.</p>
+      <h1 style="margin-top:18px;">Websites and business software, built around <em>how people work</em>.</h1>
+      <p class="lead">I’m Michelle, a Dubai-based web developer with a background in sales, retail and business operations. I build websites and digital tools that make day-to-day work clearer — from e-commerce storefronts to booking, CRM and internal business systems.</p>
       <div class="tech-line">Next.js • React • TypeScript • AI • SaaS • E-Commerce</div>
       <div class="status-badge"><span class="live-dot"></span>DIGITAL SYSTEMS — BUILDING</div>
       <div class="hero-actions">
