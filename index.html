@@ -1237,6 +1237,55 @@ section,.build,.projects,.stack,.experience,.how-build,.systems{background:#0b14
  .how-build .flow-arrow{height:34px!important;line-height:1!important;transform:none!important;padding:0!important}
 }
 
+
+/* MOBILE VIEWPORT REPAIR — prevent the page and hero from drifting sideways */
+html,body{
+  width:100%;
+  max-width:100%;
+  overflow-x:clip!important;
+}
+body{position:relative}
+#homeContent,.hero,main,section,footer{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+}
+.hero{overflow:clip!important}
+.hero-grid.container{
+  width:100%!important;
+  max-width:1180px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  min-width:0!important;
+}
+.hero-grid>div{min-width:0!important;max-width:100%!important}
+.hero h1{max-width:100%!important}
+@media(max-width:760px){
+  .hero-grid.container{
+    display:block!important;
+    padding-left:22px!important;
+    padding-right:22px!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+  }
+  .hero-grid>div:first-child{width:100%!important}
+  .hero h1{
+    width:100%!important;
+    max-width:100%!important;
+    font-size:clamp(38px,10.2vw,58px)!important;
+    line-height:1.04!important;
+    letter-spacing:-.04em!important;
+    overflow-wrap:normal!important;
+    word-break:normal!important;
+  }
+  .hero h1 em{display:inline!important;transform:none!important}
+  .hero .role-stack{max-width:100%!important}
+  .hero p.lead{max-width:100%!important}
+}
+@media(max-width:390px){
+  .hero-grid.container{padding-left:18px!important;padding-right:18px!important}
+  .hero h1{font-size:clamp(36px,10vw,42px)!important}
+}
 </style>
 </head>
 <body>
